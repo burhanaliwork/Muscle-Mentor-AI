@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -45,6 +45,15 @@ export default function OnboardingPage() {
     completeOnboarding();
     setLocation("/dashboard");
   };
+
+  useEffect(() => {
+    if (step === totalSteps) {
+      const timer = setTimeout(() => {
+        handleComplete();
+      }, 2500);
+      return () => clearTimeout(timer);
+    }
+  }, [step]);
 
   const stepVariants = {
     initial: { opacity: 0, x: -20 },
