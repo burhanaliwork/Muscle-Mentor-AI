@@ -1,97 +1,97 @@
 export const MOCK_USER = {
-  name: "Alex Carter",
+  name: "أحمد الشهري",
   age: 27,
   weight: 84.5,
   height: 182,
-  goal: "muscle gain",
-  level: "intermediate",
+  goal: "بناء العضلات",
+  level: "متوسط",
   trainingDays: 4,
-  trainingStyle: "bodybuilding"
+  trainingStyle: "بودي بيلدنج"
 };
 
 export const MOCK_WEIGHT_DATA = [
-  { week: "W1", weight: 82.1 },
-  { week: "W2", weight: 82.5 },
-  { week: "W3", weight: 82.8 },
-  { week: "W4", weight: 83.2 },
-  { week: "W5", weight: 83.4 },
-  { week: "W6", weight: 83.9 },
-  { week: "W7", weight: 84.2 },
-  { week: "W8", weight: 84.5 },
+  { week: "أ1", weight: 82.1 },
+  { week: "أ2", weight: 82.5 },
+  { week: "أ3", weight: 82.8 },
+  { week: "أ4", weight: 83.2 },
+  { week: "أ5", weight: 83.4 },
+  { week: "أ6", weight: 83.9 },
+  { week: "أ7", weight: 84.2 },
+  { week: "أ8", weight: 84.5 },
 ];
 
 export const MOCK_VOLUME_DATA = [
-  { group: "Chest", volume: 12000 },
-  { group: "Back", volume: 14500 },
-  { group: "Legs", volume: 18000 },
-  { group: "Shoulders", volume: 8000 },
-  { group: "Arms", volume: 9500 },
+  { group: "صدر", volume: 12000 },
+  { group: "ظهر", volume: 14500 },
+  { group: "أرجل", volume: 18000 },
+  { group: "أكتاف", volume: 8000 },
+  { group: "أذرع", volume: 9500 },
 ];
 
 export const MOCK_RECENT_WORKOUTS = [
   {
     id: "1",
-    name: "Push Day (Hypertrophy)",
-    date: "Today",
-    duration: "65 min",
+    name: "يوم الدفع (ضخامة)",
+    date: "اليوم",
+    duration: "65 دقيقة",
     exercises: [
-      { name: "Incline Dumbbell Press", sets: 4, reps: "8-10", weight: 36, notes: "Felt strong" },
-      { name: "Flat Bench Press", sets: 3, reps: "8-10", weight: 80, notes: "" },
-      { name: "Cable Crossovers", sets: 3, reps: "12-15", weight: 15, notes: "Good squeeze" },
-      { name: "Overhead Tricep Extension", sets: 4, reps: "12-15", weight: 25, notes: "" },
+      { name: "بنش بريس بالدمبل مائل", sets: 4, reps: "8-10", weight: 36, notes: "شعرت بقوة" },
+      { name: "بنش بريس بالبار", sets: 3, reps: "8-10", weight: 80, notes: "" },
+      { name: "كروسوفر بالكابل", sets: 3, reps: "12-15", weight: 15, notes: "إحساس ممتاز" },
+      { name: "تمديد ترايسبس علوي", sets: 4, reps: "12-15", weight: 25, notes: "" },
     ]
   },
   {
     id: "2",
-    name: "Pull Day (Thickness)",
-    date: "Yesterday",
-    duration: "70 min",
+    name: "يوم السحب (سماكة)",
+    date: "أمس",
+    duration: "70 دقيقة",
     exercises: [
-      { name: "Barbell Rows", sets: 4, reps: "8", weight: 80, notes: "Strict form" },
-      { name: "Lat Pulldowns", sets: 3, reps: "10-12", weight: 60, notes: "" },
-      { name: "Face Pulls", sets: 3, reps: "15", weight: 20, notes: "" },
-      { name: "Hammer Curls", sets: 4, reps: "10", weight: 15, notes: "" },
+      { name: "تجديف بالبار", sets: 4, reps: "8", weight: 80, notes: "تقنية محكمة" },
+      { name: "لات بولداون", sets: 3, reps: "10-12", weight: 60, notes: "" },
+      { name: "فيس بولز", sets: 3, reps: "15", weight: 20, notes: "" },
+      { name: "هامر كيرل", sets: 4, reps: "10", weight: 15, notes: "" },
     ]
   },
   {
     id: "3",
-    name: "Leg Day (Quad Focus)",
-    date: "3 days ago",
-    duration: "85 min",
+    name: "يوم الأرجل (رباعية)",
+    date: "منذ 3 أيام",
+    duration: "85 دقيقة",
     exercises: [
-      { name: "Barbell Squats", sets: 4, reps: "6-8", weight: 100, notes: "Deep" },
-      { name: "Leg Press", sets: 3, reps: "10-12", weight: 200, notes: "" },
-      { name: "Leg Extensions", sets: 3, reps: "15", weight: 60, notes: "Burn" },
-      { name: "Calf Raises", sets: 4, reps: "15-20", weight: 40, notes: "" },
+      { name: "سكوات بالبار", sets: 4, reps: "6-8", weight: 100, notes: "عمق كامل" },
+      { name: "ليج بريس", sets: 3, reps: "10-12", weight: 200, notes: "" },
+      { name: "ليج إكستنشن", sets: 3, reps: "15", weight: 60, notes: "حرق" },
+      { name: "رفع الكعب", sets: 4, reps: "15-20", weight: 40, notes: "" },
     ]
   }
 ];
 
 export const MOCK_INSIGHTS = [
-  { id: 1, text: "Your squat volume dropped 20% this week — consider adding a deload day.", type: "warning" },
-  { id: 2, text: "Protein intake has been consistent — keep it up!", type: "success" },
-  { id: 3, text: "Sleep quality is affecting recovery — try to get 7+ hours.", type: "info" },
-  { id: 4, text: "You've hit a 14-day streak. Your adherence is top 5% of users.", type: "success" }
+  { id: 1, text: "انخفض حجم تمرين السكوات 20% هذا الأسبوع — فكر في إضافة يوم ديلود.", type: "warning" },
+  { id: 2, text: "تناول البروتين منتظم — استمر على هذا النهج!", type: "success" },
+  { id: 3, text: "جودة النوم تؤثر على التعافي — حاول الحصول على 7 ساعات أو أكثر.", type: "info" },
+  { id: 4, text: "حققت سلسلة 14 يوماً متتالية. التزامك في أعلى 5% من المستخدمين.", type: "success" }
 ];
 
 export const MOCK_CHAT_HISTORY = [
-  { id: "c1", title: "Chest day plan", date: "2 days ago" },
-  { id: "c2", title: "Cutting advice", date: "1 week ago" },
-  { id: "c3", title: "Supplement stack", date: "2 weeks ago" }
+  { id: "c1", title: "خطة يوم الصدر", date: "منذ يومين" },
+  { id: "c2", title: "نصائح الكات", date: "منذ أسبوع" },
+  { id: "c3", title: "تركيبة المكملات", date: "منذ أسبوعين" }
 ];
 
 export const MOCK_CHAT_MESSAGES = [
-  { id: "m1", role: "user", content: "Hey, I need a good chest workout for today. Hypertrophy focus." },
-  { id: "m2", role: "assistant", content: "I've got you. Let's focus on upper chest and a deep stretch. Here is the plan:\n\n1. Incline Dumbbell Press: 4 sets x 8-10 reps\n2. Flat Machine Press: 3 sets x 10-12 reps\n3. Low-to-High Cable Crossovers: 3 sets x 12-15 reps\n4. Push-ups to failure: 2 sets\n\nRest 90 seconds between compound movements. Ready to crush it?" }
+  { id: "m1", role: "user", content: "مرحباً، أحتاج تمريناً جيداً للصدر اليوم. التركيز على الضخامة." },
+  { id: "m2", role: "assistant", content: "تمام. سنركز على الصدر العلوي والإطالة العميقة. إليك الخطة:\n\n1. بنش بريس بالدمبل مائل: 4 مجموعات × 8-10 تكرار\n2. بنش بريس على الجهاز: 3 مجموعات × 10-12 تكرار\n3. كروسوفر كابل من أسفل لأعلى: 3 مجموعات × 12-15 تكرار\n4. تمارين ضغط حتى الفشل: مجموعتان\n\nاسترح 90 ثانية بين التمارين المركبة. جاهز للتنفيذ؟" }
 ];
 
 export const MOCK_AI_RESPONSES = [
-  "That's a solid approach. Keep the intensity high and rest strict.",
-  "Remember to focus on the eccentric portion of the lift. Time under tension builds mass.",
-  "Your recovery is just as important as your lifts. Make sure you are eating enough protein today.",
-  "I'm adjusting your next mesocycle based on this. We'll increase the volume slightly.",
-  "Don't ego lift. Drop the weight by 10% and perfect the form.",
-  "Excellent work. A 14-day streak shows real discipline.",
-  "Let's focus on progressive overload. Try to add 2.5kg to your main lifts next week.",
-  "If you're feeling fatigued, take an active recovery day. Light cardio and mobility work."
+  "هذا نهج ممتاز. حافظ على الشدة العالية والراحة المنضبطة.",
+  "تذكر التركيز على الجزء الهبوطي من الحركة. الوقت تحت الضغط يبني الكتلة العضلية.",
+  "تعافيك بنفس أهمية تمرينك. تأكد من أنك تتناول كمية كافية من البروتين اليوم.",
+  "أقوم بتعديل دورتك التدريبية القادمة بناءً على هذا. سنزيد الحجم تدريجياً.",
+  "لا تنزلق نحو الحجم الزائد على حساب التقنية. قلل الوزن 10% وأتقن الحركة.",
+  "عمل رائع. 14 يوماً متتالياً يدل على انضباط حقيقي.",
+  "نركز على الحمل التدريجي المتزايد. حاول إضافة 2.5 كغ لتمارينك الأساسية الأسبوع القادم.",
+  "إذا شعرت بالإرهاق، خذ يوم تعافي نشط. كارديو خفيف وتمارين مرونة."
 ];

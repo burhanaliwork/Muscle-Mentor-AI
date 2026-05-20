@@ -1,39 +1,39 @@
 import React from "react";
 import { Link, useLocation } from "wouter";
-import { LayoutDashboard, Dumbbell, MessageSquare, CheckSquare, User, LogOut } from "lucide-react";
+import { LayoutDashboard, Dumbbell, MessageSquare, CheckSquare, User } from "lucide-react";
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
 
   const navItems = [
-    { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { href: "/workout", label: "Workout", icon: Dumbbell },
-    { href: "/chat", label: "AI Coach", icon: MessageSquare },
-    { href: "/checkin", label: "Check-In", icon: CheckSquare },
+    { href: "/dashboard", label: "لوحة التحكم", icon: LayoutDashboard },
+    { href: "/workout", label: "التمرين", icon: Dumbbell },
+    { href: "/chat", label: "مدرب AI", icon: MessageSquare },
+    { href: "/checkin", label: "التسجيل اليومي", icon: CheckSquare },
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col md:flex-row">
+    <div className="min-h-screen bg-background text-foreground flex flex-col md:flex-row-reverse">
       {/* Desktop Sidebar */}
-      <aside className="hidden md:flex flex-col w-64 border-r border-border bg-sidebar h-screen sticky top-0">
+      <aside className="hidden md:flex flex-col w-64 border-l border-border bg-sidebar h-screen sticky top-0">
         <div className="p-6 flex items-center gap-3">
           <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center">
             <Dumbbell className="w-5 h-5 text-primary-foreground" />
           </div>
           <span className="font-bold text-xl tracking-tight">IronMind AI</span>
         </div>
-        
+
         <nav className="flex-1 px-4 py-6 space-y-2">
           {navItems.map((item) => {
             const isActive = location === item.href;
             const Icon = item.icon;
             return (
-              <Link 
-                key={item.href} 
+              <Link
+                key={item.href}
                 href={item.href}
                 className={`flex items-center gap-3 px-3 py-3 rounded-md transition-colors ${
-                  isActive 
-                    ? "bg-sidebar-primary text-sidebar-primary-foreground font-medium shadow-md shadow-primary/20" 
+                  isActive
+                    ? "bg-sidebar-primary text-sidebar-primary-foreground font-medium shadow-md shadow-primary/20"
                     : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                 }`}
               >
@@ -50,7 +50,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               <User className="w-4 h-4" />
             </div>
             <div className="flex-1 overflow-hidden text-ellipsis whitespace-nowrap">
-              Alex Carter
+              أحمد الشهري
             </div>
           </div>
         </div>
@@ -62,13 +62,13 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* Mobile Bottom Nav */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-sidebar border-t border-border flex items-center justify-around z-50 px-2 pb-safe">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-sidebar border-t border-border flex items-center justify-around z-50 px-2">
         {navItems.map((item) => {
           const isActive = location === item.href;
           const Icon = item.icon;
           return (
-            <Link 
-              key={item.href} 
+            <Link
+              key={item.href}
               href={item.href}
               className={`flex flex-col items-center justify-center w-full h-full gap-1 ${
                 isActive ? "text-primary" : "text-muted-foreground"

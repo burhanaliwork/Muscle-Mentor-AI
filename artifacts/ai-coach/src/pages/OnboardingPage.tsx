@@ -3,7 +3,7 @@ import { useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Dumbbell, ArrowRight, ArrowLeft } from "lucide-react";
+import { Dumbbell, ArrowLeft, ArrowRight } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 
 export default function OnboardingPage() {
@@ -47,21 +47,21 @@ export default function OnboardingPage() {
   };
 
   const stepVariants = {
-    initial: { opacity: 0, x: 20 },
+    initial: { opacity: 0, x: -20 },
     animate: { opacity: 1, x: 0 },
-    exit: { opacity: 0, x: -20 }
+    exit: { opacity: 0, x: 20 }
   };
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      {/* Header & Progress */}
+      {/* Progress Bar */}
       <div className="w-full h-2 bg-secondary">
-        <div 
+        <div
           className="h-full bg-primary transition-all duration-300 ease-out"
           style={{ width: `${(step / totalSteps) * 100}%` }}
         />
       </div>
-      
+
       <div className="flex-1 flex flex-col items-center justify-center p-6">
         <div className="w-full max-w-md">
           <AnimatePresence mode="wait">
@@ -79,43 +79,46 @@ export default function OnboardingPage() {
                   <div className="w-16 h-16 rounded-xl bg-primary flex items-center justify-center mx-auto shadow-lg shadow-primary/20">
                     <Dumbbell className="w-8 h-8 text-primary-foreground" />
                   </div>
-                  <h1 className="text-4xl font-extrabold tracking-tight">Let's build your perfect program.</h1>
-                  <p className="text-muted-foreground text-lg">We need some details to calibrate your AI coach.</p>
+                  <h1 className="text-4xl font-extrabold tracking-tight">لنبني برنامجك المثالي.</h1>
+                  <p className="text-muted-foreground text-lg">نحتاج بعض التفاصيل لضبط مدربك الذكي بدقة.</p>
                 </div>
               )}
 
               {step === 2 && (
                 <div className="space-y-6">
-                  <h2 className="text-2xl font-bold">Basic Information</h2>
+                  <h2 className="text-2xl font-bold">المعلومات الأساسية</h2>
                   <div className="space-y-4">
                     <div className="space-y-2">
-                      <label className="text-sm font-medium text-muted-foreground">Age</label>
-                      <Input 
-                        type="number" 
-                        value={formData.age} 
-                        onChange={(e) => updateForm("age", e.target.value)} 
+                      <label className="text-sm font-medium text-muted-foreground">العمر</label>
+                      <Input
+                        type="number"
+                        value={formData.age}
+                        onChange={(e) => updateForm("age", e.target.value)}
                         className="h-14 text-lg bg-card border-border"
-                        placeholder="Years"
+                        placeholder="سنة"
+                        data-testid="input-age"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-sm font-medium text-muted-foreground">Height (cm)</label>
-                      <Input 
-                        type="number" 
-                        value={formData.height} 
-                        onChange={(e) => updateForm("height", e.target.value)} 
+                      <label className="text-sm font-medium text-muted-foreground">الطول (سم)</label>
+                      <Input
+                        type="number"
+                        value={formData.height}
+                        onChange={(e) => updateForm("height", e.target.value)}
                         className="h-14 text-lg bg-card border-border"
-                        placeholder="cm"
+                        placeholder="سم"
+                        data-testid="input-height"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-sm font-medium text-muted-foreground">Weight (kg)</label>
-                      <Input 
-                        type="number" 
-                        value={formData.weight} 
-                        onChange={(e) => updateForm("weight", e.target.value)} 
+                      <label className="text-sm font-medium text-muted-foreground">الوزن (كغ)</label>
+                      <Input
+                        type="number"
+                        value={formData.weight}
+                        onChange={(e) => updateForm("weight", e.target.value)}
                         className="h-14 text-lg bg-card border-border"
-                        placeholder="kg"
+                        placeholder="كغ"
+                        data-testid="input-weight"
                       />
                     </div>
                   </div>
@@ -124,19 +127,26 @@ export default function OnboardingPage() {
 
               {step === 3 && (
                 <div className="space-y-6">
-                  <h2 className="text-2xl font-bold">Primary Goal</h2>
+                  <h2 className="text-2xl font-bold">هدفك الأساسي</h2>
                   <div className="grid gap-3">
-                    {["Muscle Gain", "Fat Loss", "Recomposition", "Strength", "Endurance"].map((goal) => (
+                    {[
+                      { id: "muscle gain", label: "بناء العضلات" },
+                      { id: "fat loss", label: "حرق الدهون" },
+                      { id: "recomposition", label: "إعادة التكوين الجسمي" },
+                      { id: "strength", label: "القوة" },
+                      { id: "endurance", label: "التحمل" },
+                    ].map((goal) => (
                       <button
-                        key={goal}
-                        onClick={() => updateForm("goal", goal.toLowerCase())}
-                        className={`p-4 rounded-xl border text-left transition-all ${
-                          formData.goal === goal.toLowerCase()
+                        key={goal.id}
+                        onClick={() => updateForm("goal", goal.id)}
+                        data-testid={`goal-${goal.id}`}
+                        className={`p-4 rounded-xl border text-right transition-all ${
+                          formData.goal === goal.id
                             ? "border-primary bg-primary/10 text-primary"
                             : "border-border bg-card hover:border-muted-foreground/50 text-foreground"
                         }`}
                       >
-                        <div className="font-semibold text-lg">{goal}</div>
+                        <div className="font-semibold text-lg">{goal.label}</div>
                       </button>
                     ))}
                   </div>
@@ -145,12 +155,13 @@ export default function OnboardingPage() {
 
               {step === 4 && (
                 <div className="space-y-6">
-                  <h2 className="text-2xl font-bold">Training Days Per Week</h2>
+                  <h2 className="text-2xl font-bold">أيام التدريب أسبوعياً</h2>
                   <div className="flex justify-between items-center gap-2">
                     {[2, 3, 4, 5, 6].map((days) => (
                       <button
                         key={days}
                         onClick={() => updateForm("trainingDays", days)}
+                        data-testid={`days-${days}`}
                         className={`flex-1 aspect-square rounded-xl border flex items-center justify-center text-2xl font-bold transition-all ${
                           formData.trainingDays === days
                             ? "border-primary bg-primary text-primary-foreground shadow-md shadow-primary/20"
@@ -161,22 +172,24 @@ export default function OnboardingPage() {
                       </button>
                     ))}
                   </div>
+                  <p className="text-muted-foreground text-sm text-center">أيام/أسبوع</p>
                 </div>
               )}
 
               {step === 5 && (
                 <div className="space-y-6">
-                  <h2 className="text-2xl font-bold">Experience Level</h2>
+                  <h2 className="text-2xl font-bold">مستوى الخبرة</h2>
                   <div className="grid gap-3">
                     {[
-                      { id: "beginner", label: "Beginner", desc: "< 1 year lifting" },
-                      { id: "intermediate", label: "Intermediate", desc: "1-3 years lifting" },
-                      { id: "advanced", label: "Advanced", desc: "3+ years lifting" }
+                      { id: "beginner", label: "مبتدئ", desc: "أقل من سنة تدريب" },
+                      { id: "intermediate", label: "متوسط", desc: "من 1 إلى 3 سنوات" },
+                      { id: "advanced", label: "متقدم", desc: "أكثر من 3 سنوات" }
                     ].map((level) => (
                       <button
                         key={level.id}
                         onClick={() => updateForm("level", level.id)}
-                        className={`p-4 rounded-xl border text-left transition-all ${
+                        data-testid={`level-${level.id}`}
+                        className={`p-4 rounded-xl border text-right transition-all ${
                           formData.level === level.id
                             ? "border-primary bg-primary/10 text-primary"
                             : "border-border bg-card hover:border-muted-foreground/50"
@@ -192,19 +205,25 @@ export default function OnboardingPage() {
 
               {step === 6 && (
                 <div className="space-y-6">
-                  <h2 className="text-2xl font-bold">Training Style</h2>
+                  <h2 className="text-2xl font-bold">أسلوب التدريب</h2>
                   <div className="grid gap-3">
-                    {["Bodybuilding", "Powerlifting", "Calisthenics", "Mixed"].map((style) => (
+                    {[
+                      { id: "bodybuilding", label: "بودي بيلدنج" },
+                      { id: "powerlifting", label: "رفع الأثقال" },
+                      { id: "calisthenics", label: "كاليستينيكس" },
+                      { id: "mixed", label: "مختلط" },
+                    ].map((style) => (
                       <button
-                        key={style}
-                        onClick={() => updateForm("trainingStyle", style.toLowerCase())}
-                        className={`p-4 rounded-xl border text-left transition-all ${
-                          formData.trainingStyle === style.toLowerCase()
+                        key={style.id}
+                        onClick={() => updateForm("trainingStyle", style.id)}
+                        data-testid={`style-${style.id}`}
+                        className={`p-4 rounded-xl border text-right transition-all ${
+                          formData.trainingStyle === style.id
                             ? "border-primary bg-primary/10 text-primary"
                             : "border-border bg-card hover:border-muted-foreground/50 text-foreground"
                         }`}
                       >
-                        <div className="font-semibold text-lg">{style}</div>
+                        <div className="font-semibold text-lg">{style.label}</div>
                       </button>
                     ))}
                   </div>
@@ -214,8 +233,8 @@ export default function OnboardingPage() {
               {step === 7 && (
                 <div className="text-center space-y-6">
                   <div className="w-20 h-20 rounded-full border-4 border-primary border-t-transparent animate-spin mx-auto" />
-                  <h2 className="text-2xl font-bold">Calibrating AI Model...</h2>
-                  <p className="text-muted-foreground">Analyzing your profile to generate the optimal program structure.</p>
+                  <h2 className="text-2xl font-bold">جارٍ ضبط النموذج الذكي...</h2>
+                  <p className="text-muted-foreground">نحلل ملفك الشخصي لإنشاء هيكل البرنامج الأمثل لك.</p>
                 </div>
               )}
             </motion.div>
@@ -224,18 +243,19 @@ export default function OnboardingPage() {
           {/* Navigation Buttons */}
           <div className="mt-12 flex items-center justify-between gap-4">
             {step > 1 && step < totalSteps ? (
-              <Button variant="ghost" size="lg" onClick={prevStep} className="text-muted-foreground hover:text-foreground">
-                <ArrowLeft className="w-5 h-5 mr-2" /> Back
+              <Button variant="ghost" size="lg" onClick={prevStep} className="text-muted-foreground hover:text-foreground" data-testid="button-back">
+                <ArrowRight className="w-5 h-5 ml-2" /> رجوع
               </Button>
             ) : (
-              <div /> // Spacer
+              <div />
             )}
-            
+
             {step < totalSteps && (
-              <Button 
-                size="lg" 
-                onClick={nextStep} 
+              <Button
+                size="lg"
+                onClick={nextStep}
                 className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 shadow-md shadow-primary/20"
+                data-testid="button-next"
                 disabled={
                   (step === 2 && (!formData.age || !formData.height || !formData.weight)) ||
                   (step === 3 && !formData.goal) ||
@@ -243,13 +263,13 @@ export default function OnboardingPage() {
                   (step === 6 && !formData.trainingStyle)
                 }
               >
-                {step === 1 ? "Start" : "Continue"} <ArrowRight className="w-5 h-5 ml-2" />
+                {step === 1 ? "ابدأ" : "التالي"} <ArrowLeft className="w-5 h-5 mr-2" />
               </Button>
             )}
-            
+
             {step === totalSteps && (
-              <Button size="lg" onClick={handleComplete} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground h-14 text-lg">
-                Generate My Program
+              <Button size="lg" onClick={handleComplete} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground h-14 text-lg" data-testid="button-generate">
+                إنشاء برنامجي
               </Button>
             )}
           </div>
